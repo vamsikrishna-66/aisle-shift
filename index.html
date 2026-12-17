@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aisle Shift · Multi-agent planner</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10191c;color:#eef4ee;font:16px system-ui;margin:0}
+main{max-width:900px;margin:auto;padding:clamp(16px,4vw,42px)}
+header,.controls,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between}
+h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.06em;margin:0}
+small,output{font: bold 13px monospace;color:#bdf679;letter-spacing:.08em}
+p{color:#b9c9ca;line-height:1.5}
+section{background:#19282c;border:1px solid #334549;border-radius:18px;padding:clamp(12px,3vw,28px)}
+button,select{background:#2e4247;color:inherit;font:inherit;padding:10px 14px;border:0;border-radius:9px;cursor:pointer}
+button:hover,select:hover{background:#41585f}
+button:disabled{opacity:.5;cursor:default}
+#play{background:#bdf679;color:#10221a;min-width:86px;font-weight:bold}
+#grid{display:grid;gap:4px;margin:24px auto;max-width:620px}
+.cell{padding:0;aspect-ratio:1;position:relative;border-radius:12%;font-weight:bold;font-size:clamp(13px,3vw,23px)}
+.wall{background:repeating-linear-gradient(135deg,#101b1f,#101b1f 6px,#182327 6px,#182327 8px)}
+.wall:hover{background:#243537}
+.dock{outline:2px dashed var(--dock);outline-offset:-4px;color:var(--dock)}
+.robot{display:grid;place-items:center;position:absolute;inset:16%;border-radius:50%;color:#0e2127;background:var(--bot);box-shadow:0 3px 8px #08151780}
+.cell:focus-visible{outline:3px solid white;outline-offset:0}
+input{accent-color:#bdf679;flex:1;min-width:80px}
+.stats{justify-content:space-between;margin-top:20px}
+#note{margin-bottom:0;color:#ffcb8e}
+</style>
+<main>
+<small>MULTI-AGENT PATHFINDING</small>
+<header><h1>Aisle Shift</h1><select id="scenario" aria-label="Layout"></select></header>
+<p>Guide each robot to its matching dock. Toggle walls to change the route, then play the coordinated moves.</p>
+<section>
+<div class="controls"><button id="solve">Plan routes</button><button id="reset">Reset layout</button></div>
+<div id="grid" role="group" aria-label="Warehouse"></div>
+<div class="controls"><button id="play">Play</button><button id="step">Step</button><input type="range" min="0" value="0" aria-label="Timeline" id="time"><output id="tick"></output></div>
+<p id="note" role="status"></p>
+</section>
+<div class="stats" id="stats"></div>
+<p>Each robot moves one square or waits. Two robots cannot occupy the same square or swap places in one tick. The planner minimizes the time until all robots are docked together.</p>
+</main>
+<script type="module" src="app.mjs"></script>
+</html>
